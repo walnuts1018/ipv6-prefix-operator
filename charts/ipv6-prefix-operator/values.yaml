@@ -1,0 +1,55 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/walnuts1018/ipv6-prefix-operator/manager
+  pullPolicy: IfNotPresent
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podSecurityContext:
+  runAsNonRoot: true
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 128Mi
+  requests:
+    cpu: 10m
+    memory: 64Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Additional environment variables for the manager container.
+env: []
+
+source:
+  # Set to true when using the RouterAdvertisement source. The NDP socket
+  # requires CAP_NET_RAW, which is dropped by default.
+  enableNetRaw: false
+
+otel:
+  # Supported values are none, prometheus, and otlp.
+  metricsExporter: none
+  serviceName: ""
+  resourceAttributes: ""
+  exporter:
+    endpoint: ""
+    protocol: grpc

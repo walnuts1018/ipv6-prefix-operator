@@ -1,0 +1,11 @@
+apiVersion: v2
+name: ipv6-prefix-operator
+description: A Kubernetes Operator that follows dynamic IPv6 prefixes and synchronizes CNI / load balancer IP pools
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/walnuts1018/ipv6-prefix-operator
+sources:
+  - https://github.com/walnuts1018/ipv6-prefix-operator
+maintainers:
+  - name: walnuts1018

@@ -1,0 +1,18 @@
+apiVersion: prefix.walnuts.dev/v1alpha1
+kind: DynamicIPPool
+metadata:
+  name: public-v6-lb-pool
+spec:
+  prefixRef:
+    name: isp-ipv6
+  derivation:
+    subnet:
+      subnetID: 241
+      prefixLength: 64
+  target:
+    provider: CiliumLoadBalancerIPPool
+    ciliumLoadBalancerIPPool:
+      allowFirstLastIPs: "No"
+      serviceSelector:
+        matchLabels:
+          io.cilium/lb-ipam-pool: public-v6

@@ -1,0 +1,11 @@
+# Adds namespace to all resources.
+namespace: ipv6-prefix-operator-system
+
+# Value of this field is prepended to the names of all resources.
+namePrefix: ipv6-prefix-operator-
+
+resources:
+- ../crd
+- ../rbac
+- ../manager
+# +kubebuilder:scaffold:manifestskustomizesamples

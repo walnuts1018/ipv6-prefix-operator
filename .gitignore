@@ -1,0 +1,56 @@
+# バイナリおよびビルド成果物
+bin/
+dist/
+Dockerfile.cross
+
+# テスト成果物とカバレッジ
+*.test
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+
+# Goワークスペースと依存関係
+go.work
+go.work.sum
+
+# 環境変数とローカル設定
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+kubeconfig
+*.kubeconfig
+.mise.local.toml
+mise.local.toml
+.mise.*.local.toml
+
+# Helmパッケージ成果物
+charts/**/*.tgz
+charts/**/charts/
+
+# OS生成ファイル
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# エディタおよびIDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.sublime-project
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*~
+*.swp
+*.swo

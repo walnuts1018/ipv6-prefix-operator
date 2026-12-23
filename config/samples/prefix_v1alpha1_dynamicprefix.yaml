@@ -1,0 +1,12 @@
+apiVersion: prefix.walnuts.dev/v1alpha1
+kind: DynamicPrefix
+metadata:
+  name: isp-ipv6
+spec:
+  source:
+    type: Netlink
+    interface: eth0
+    parentPrefixLength: 56
+  transition:
+    drainDuration: 10m
+    maxDrainingPrefixes: 2
