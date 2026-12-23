@@ -9,7 +9,7 @@ kubectl = "1.37.2"
 helm = "4.2.4"
 jq = "1.8.2"
 gh = "2.98.0"
-go = "1.27.1"
+go = "1.27.5"
 
 [tasks.manifests]
 description = "Generate RBAC and CRD manifests and copy the CRDs into the Helm chart"
