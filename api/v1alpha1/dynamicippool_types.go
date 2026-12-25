@@ -54,10 +54,31 @@ type DerivationSpec struct {
 type TargetProvider string
 
 const (
-	TargetProviderCiliumLBIPPool  TargetProvider = "CiliumLoadBalancerIPPool"
-	TargetProviderCiliumCIDRGroup TargetProvider = "CiliumCIDRGroup"
-	TargetProviderMetalLBIPPool   TargetProvider = "MetalLBIPAddressPool"
+	TargetProviderCiliumLBIPPool    TargetProvider = "CiliumLoadBalancerIPPool"
+	TargetProviderCiliumCIDRGroup   TargetProvider = "CiliumCIDRGroup"
+	TargetProviderMetalLBIPPool     TargetProvider = "MetalLBIPAddressPool"
+	TargetProviderGatewayAnnotation TargetProvider = "GatewayAnnotation"
 )
+
+// GatewayAnnotationConfig configures synchronizing derived IPv6 addresses into
+// an annotation on a Gateway API Gateway without taking ownership of the
+// Gateway itself.
+type GatewayAnnotationConfig struct {
+	// Key is the annotation key to manage on the target Gateway
+	// (e.g. "external-dns-cloudflare.alpha.kubernetes.io/target").
+	// +kubebuilder:validation:MinLength=1
+	Key string `json:"key"`
+
+	// StaticTargets are prepended before the derived IPv6 addresses.
+	// +optional
+	StaticTargets []string `json:"staticTargets,omitempty"`
+
+	// HostOffset is ORed onto derived CIDR blocks to select a host address
+	// (e.g. "::1"). When omitted, the network address of the CIDR is used.
+	// Ignored for addressRange blocks.
+	// +optional
+	HostOffset string `json:"hostOffset,omitempty"`
+}
 
 // CiliumLBIPPoolConfig maps optional settings onto a CiliumLoadBalancerIPPool.
 type CiliumLBIPPoolConfig struct {
@@ -82,9 +103,9 @@ type MetalLBIPPoolConfig struct {
 }
 
 // TargetSpec identifies the resource that receives the derived blocks.
-// +kubebuilder:validation:XValidation:rule="self.provider == 'MetalLBIPAddressPool' ? (has(self.namespace) && size(self.namespace) > 0) : !has(self.namespace)",message="namespace is required only for MetalLBIPAddressPool"
+// +kubebuilder:validation:XValidation:rule="(self.provider == 'MetalLBIPAddressPool' || self.provider == 'GatewayAnnotation') ? (has(self.namespace) && size(self.namespace) > 0) : !has(self.namespace)",message="namespace is required only for MetalLBIPAddressPool and GatewayAnnotation"
 type TargetSpec struct {
-	// +kubebuilder:validation:Enum=CiliumLoadBalancerIPPool;CiliumCIDRGroup;MetalLBIPAddressPool
+	// +kubebuilder:validation:Enum=CiliumLoadBalancerIPPool;CiliumCIDRGroup;MetalLBIPAddressPool;GatewayAnnotation
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="provider is immutable"
 	Provider TargetProvider `json:"provider"`
 
@@ -93,7 +114,7 @@ type TargetSpec struct {
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="name is immutable"
 	Name string `json:"name,omitempty"`
 
-	// Namespace is the target namespace (required for MetalLBIPAddressPool only).
+	// Namespace is the target namespace (required for MetalLBIPAddressPool and GatewayAnnotation).
 	// +optional
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="namespace is immutable"
 	Namespace string `json:"namespace,omitempty"`
@@ -103,6 +124,9 @@ type TargetSpec struct {
 
 	// +optional
 	MetalLBIPAddressPool *MetalLBIPPoolConfig `json:"metalLBIPAddressPool,omitempty"`
+
+	// +optional
+	GatewayAnnotation *GatewayAnnotationConfig `json:"gatewayAnnotation,omitempty"`
 }
 
 // DynamicIPPoolSpec defines the desired state of DynamicIPPool.

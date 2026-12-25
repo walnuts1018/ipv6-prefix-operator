@@ -37,6 +37,7 @@ type DynamicIPPoolReconciler struct {
 // +kubebuilder:rbac:groups=prefix.walnuts.dev,resources=dynamicprefixes,verbs=get;list;watch
 // +kubebuilder:rbac:groups=cilium.io,resources=ciliumloadbalancerippools;ciliumcidrgroups,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups=metallb.io,resources=ipaddresspools,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=gateway.networking.k8s.io,resources=gateways,verbs=get;list;watch;patch
 
 // Reconcile derives the active blocks and applies them to the target.
 func (r *DynamicIPPoolReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {

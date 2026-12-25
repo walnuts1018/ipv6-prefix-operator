@@ -14,6 +14,7 @@ import (
 	"github.com/walnuts1018/ipv6-prefix-operator/api/v1alpha1"
 	"github.com/walnuts1018/ipv6-prefix-operator/internal/domain"
 	"github.com/walnuts1018/ipv6-prefix-operator/internal/target/cilium"
+	"github.com/walnuts1018/ipv6-prefix-operator/internal/target/gateway"
 	"github.com/walnuts1018/ipv6-prefix-operator/internal/target/metallb"
 )
 
@@ -38,6 +39,8 @@ func NewAdapter(spec v1alpha1.TargetSpec) (Adapter, error) {
 		return &cilium.CIDRGroupAdapter{Spec: spec}, nil
 	case v1alpha1.TargetProviderMetalLBIPPool:
 		return &metallb.IPAddressPoolAdapter{Spec: spec}, nil
+	case v1alpha1.TargetProviderGatewayAnnotation:
+		return &gateway.AnnotationAdapter{Spec: spec}, nil
 	default:
 		return nil, fmt.Errorf("unsupported target provider %q", spec.Provider)
 	}
