@@ -7,6 +7,10 @@ metadata:
     app.kubernetes.io/instance: {{ .Release.Name }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  # The manager runs with hostNetwork: true and binds :8081 on the pinned node,
+  # so a RollingUpdate collides with the running pod's probe port.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: {{ include "ipv6-prefix-operator.name" . }}
